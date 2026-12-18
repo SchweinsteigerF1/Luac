@@ -75,7 +75,7 @@ elseif opr == "R" then
 end
 
 if opr == "R" then
-    print("A raiz quadrada de " .. num1 .. " é " .. result)
+   print(string.format("A raiz quadrada de %s é %.2f", num1, result))
 else
     print("O resultado de " .. num1 .. " " .. opr .. " " .. num2 .. " é " .. result)
 end
