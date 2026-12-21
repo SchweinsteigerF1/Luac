@@ -8,21 +8,19 @@ on:
 jobs:
   testar-pacote-windows:
     runs-on: windows-latest
-    timeout-minutes: 2 # Evita gastar minutos se algum prompt travar
+    timeout-minutes: 2
     steps:
-      - name: Baixar Luac-Win.zip da Release v1.0.0
+      - name: Baixar e extrair Luac-Win.zip da Release v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
-          $url = "https://github.com"
-          Invoke-WebRequest -Uri $url -OutFile "Luac-Win.zip"
+          gh release download v1.0.0 --repo SchweinsteigerF1/Luac --pattern "Luac-Win.zip"
           Expand-Archive -Path "Luac-Win.zip" -DestinationPath "./teste-win"
 
       - name: Executar luac.bat no Windows limpo
         working-directory: ./teste-win/Luac-Win
         shell: pwsh
         run: |
-          # Remove temporariamente o 'pause' apenas durante o teste automatizado
           (Get-Content luac.bat) -replace '(?i)\bpause\b', 'rem pause' | Set-Content luac_test.bat
-
-          # Roda a cópia sem pause simulando a operação
           "10`n+`n5`n0" | cmd /c luac_test.bat
