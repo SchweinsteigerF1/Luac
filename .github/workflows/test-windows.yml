@@ -23,4 +23,4 @@ jobs:
         shell: pwsh
         run: |
           (Get-Content luac.bat) -replace '(?i)\bpause\b', 'rem pause' | Set-Content luac_test.bat
-          "10`n+`n5`n0" | cmd /c luac_test.bat
+          "+`n10`n5" | cmd /c luac_test.bat
