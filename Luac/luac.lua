@@ -1,5 +1,22 @@
 -- Luac - Lua Calculator
 
+local function ler_numero(pergunta)
+    io.write(pergunta)
+    local entrada = io.read()
+
+    if entrada then
+        entrada = entrada:gsub("^%s+", "")
+        entrada = entrada:gsub("%s+$", "")
+        entrada = entrada:gsub(",", ".", 1)
+    end
+
+    if not entrada or entrada == "" then
+        return nil
+    end
+
+    return tonumber(entrada)
+end
+
 print([[
 Olá, seja bem-vindo ao LuaC!
 
@@ -24,8 +41,7 @@ if opr ~= "+" and opr ~= "-" and opr ~= "*" and
     return
 end
 
-io.write("Digite o primeiro numero: ")
-local num1 = io.read("*n")
+local num1 = ler_numero("Digite o primeiro numero: ")
 
 if not num1 then
     print("Numero invalido!")
@@ -35,8 +51,7 @@ end
 local num2
 
 if opr ~= "R" then
-    io.write("Digite o segundo numero: ")
-    num2 = io.read("*n")
+    num2 = ler_numero("Digite o segundo numero: ")
 
     if not num2 then
         print("Numero invalido!")
