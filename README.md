@@ -61,7 +61,7 @@ Os números podem ser positivos ou negativos e aceitar ponto ou vírgula como se
 
 ### Windows ou Linux
 
-Baixe o pacote correspondente na versão **[v1.0.0](https://github.com/SchweinsteigerF1/Luac/releases/tag/v1.0.0)**:
+Baixe o pacote correspondente nas **[releases](https://github.com/SchweinsteigerF1/Luac/releases/**:
 
 - [Luac-Win.zip](https://github.com/SchweinsteigerF1/Luac/releases/download/v1.0.0/Luac-Win.zip) — Windows
 - [Luac-Linux.zip](https://github.com/SchweinsteigerF1/Luac/releases/download/v1.0.0/Luac-Linux.zip) — Linux
